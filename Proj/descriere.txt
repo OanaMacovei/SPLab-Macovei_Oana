@@ -1,0 +1,22 @@
+Proiectul ales este Interactive Cookbook. Voi respecta structura: Cookbook → Recipe → Component → [Instruction, Photo, Ingredient (grams), Timer (secs)].
+Ce pattenr-uri voi implementa:
+1. Composite
+2. Visitor
+3. Strategy
+4. Proxy
+5. Observer SSE
+
+Composite: va oferi structura arborescenta pentru <add> si <view> cu nodurile Cookbook, Recipe, Component, Instruction, Photo, Ingredient, Timer.
+Pentru a evita duplicarea codului, am organizat codul in clase abstracte:
+- AbstractNode: gestioneaza proprietatile comune tuturor nodurilor prin nume si referinta catre parinte
+- AbstractLeaf: pentru nodurile frunza (Instruction, Photo, Ingredient, Timer)
+- AbstractComposite: pentru nodurile compuse (Cookbook, Recipe, Component), care gestioneaza lista de copii si valideaza tipul nodurilor permise pe fiecare nivel (o reteta accepta doar componente, iar o componenta accepta doar frunze)
+
+Visitor: va oferi structura pentru <summary>. Vizitatorul va parcurge orice nod pentru a calcula greutatea totata a ingredientelor, timpul de preparare, numarul total de pasi si poze.
+Strategy: va oferi structura pentru <summary> si <view>. Aici este abordat cazul in care, desi o reteta este pentru 2 portii, aceasta se poate actualiza si pentru o persoana sau mult mai multe. Vor exista 3 strategii:
+    - SinglePortionStrategy - 1 pers
+    - StandardPortionsStrategy - 2 pers
+    - CustomPortionStrategy(int portions) - n pers
+
+Proxy: va rezolva incarcarea pozelor retetei alese astfel evitand randarea tuturor pozelor din cartea de retete.
+Observer SSE: adaugarea unei retete noi sau a unui ingredient declanseaza in timp real o notificare si se va actualiza automat.
