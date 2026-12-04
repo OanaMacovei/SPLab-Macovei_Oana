@@ -1,0 +1,25 @@
+package org.example.proj.cookbook;
+
+public class Timer extends AbstractLeaf {
+    private int seconds;
+    private String label;
+
+    public Timer(String name, int seconds, String label) {
+        super(name);
+        this.seconds = seconds;
+        this.label = label;
+    }
+
+    public int getSeconds() {
+        return seconds;
+    }
+
+    public String getLabel() {
+        return label;
+    }
+
+    @Override
+    public NodeType getNodeType() {
+        return NodeType.TIMER;
+    }
+}
