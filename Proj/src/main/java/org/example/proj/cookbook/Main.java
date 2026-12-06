@@ -1,5 +1,11 @@
 package org.example.proj.cookbook;
 
+import org.example.proj.cookbook.view.PhotoView;
+import org.example.proj.cookbook.view.RecipeView;
+import org.example.proj.cookbook.view.RecipeViewBuilder;
+
+import java.util.concurrent.atomic.AtomicInteger;
+
 public class Main {
     public static void main(String[] args) {
         Recipe pasta = new Recipe("Pasta Carbonara", "Roman classic");
@@ -8,6 +14,7 @@ public class Main {
         Component boil = new Component("Boil the pasta", "Boil", 1);
         boil.add(new Ingredient("Flour", 250));
         boil.add(new Timer("Rest", 300, "Rest"));
+        boil.add(new Photo("Finished", "carbonara.jpg", "Finished dish"));
         pasta.add(boil);
 
         RecipeSummaryVisitor visitor = new RecipeSummaryVisitor();
@@ -42,5 +49,32 @@ public class Main {
         System.out.println("instructions=" + summary2.getInstructionCount());
         System.out.println("photos=" + summary2.getPhotoCount());
         System.out.println("ingredients=" + summary2.getIngredientCount());
+
+        AtomicInteger imageLoads = new AtomicInteger();
+        ImageLoader loader = url -> {
+            imageLoads.incrementAndGet();
+            return ("bytes:" + url).getBytes();
+        };
+
+        RecipeView view = new RecipeViewBuilder().build(pasta, loader);
+
+        System.out.println();
+        System.out.println("=== View for '" + view.getName() + "' ===");
+        view.getComponents().forEach(component -> {
+            System.out.println("Component: " + component.getName());
+            component.getItems().forEach(item -> System.out.println("  " + item.getNodeType() + ": " + item.getName()));
+        });
+
+        PhotoView viewPhoto = view.getComponents().stream()
+                .flatMap(component -> component.getItems().stream())
+                .filter(PhotoView.class::isInstance)
+                .map(PhotoView.class::cast)
+                .findFirst()
+                .orElseThrow();
+
+        System.out.println("photo url=" + viewPhoto.getImageUrl() + ", loads=" + imageLoads.get());
+        viewPhoto.loadImage();
+        viewPhoto.loadImage();
+        System.out.println("photo loads after two calls=" + imageLoads.get());
     }
 }
