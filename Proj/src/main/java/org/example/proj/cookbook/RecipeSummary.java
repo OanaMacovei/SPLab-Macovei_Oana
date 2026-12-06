@@ -34,4 +34,9 @@ public final class RecipeSummary {
     public int getIngredientCount() {
         return this.ingredientCount;
     }
+
+    // fiind o clasa imutabila, metoda asta creeaza un nou sumar ce pastreaza campurile neschimbate in afara de cel cu grame pt ca asta e actualizat cand se aplica Strategy
+    public RecipeSummary withTotalGrams(double totalGrams) {
+        return new RecipeSummary(totalGrams, totalSeconds, instructionCount, photoCount, ingredientCount);
+    }
 }
