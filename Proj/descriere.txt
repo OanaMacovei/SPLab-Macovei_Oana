@@ -13,6 +13,10 @@ Pentru a evita duplicarea codului, am organizat codul in clase abstracte:
 - AbstractComposite: pentru nodurile compuse (Cookbook, Recipe, Component), care gestioneaza lista de copii si valideaza tipul nodurilor permise pe fiecare nivel (o reteta accepta doar componente, iar o componenta accepta doar frunze)
 
 Visitor: va oferi structura pentru <summary>. Vizitatorul va parcurge orice nod pentru a calcula greutatea totata a ingredientelor, timpul de preparare, numarul total de pasi si poze.
+- CookbookVisitor: interfata ce declara metodele visit() pentru fiecare tip de nod
+- RecipeSummaryVisitor: este cel ce parcurge fiecare nod si culege informatiile necesare pentru a crea un summary
+- RecipeSummary: un obiect imutabil returnat prin functiqa getSummary() ce pastreaza informatiile culese de visitor.
+
 Strategy: va oferi structura pentru <summary> si <view>. Aici este abordat cazul in care, desi o reteta este pentru 2 portii, aceasta se poate actualiza si pentru o persoana sau mult mai multe. Vor exista 3 strategii:
     - SinglePortionStrategy - 1 pers
     - StandardPortionsStrategy - 2 pers

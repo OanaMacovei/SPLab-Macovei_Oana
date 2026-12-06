@@ -41,4 +41,9 @@ public class Recipe extends AbstractComposite {
     public NodeType getNodeType() {
         return NodeType.RECIPE;
     }
+
+    @Override
+    public void accept(CookbookVisitor visitor) {
+        visitor.visit(this);
+    }
 }

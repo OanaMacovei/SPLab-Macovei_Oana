@@ -22,4 +22,9 @@ public class Instruction extends AbstractLeaf {
     public NodeType getNodeType() {
         return NodeType.INSTRUCTION;
     }
+
+    @Override
+    public void accept(CookbookVisitor visitor) {
+        visitor.visit(this);
+    }
 }

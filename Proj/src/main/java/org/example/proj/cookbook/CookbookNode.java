@@ -9,4 +9,5 @@ public interface CookbookNode {
     List<CookbookNode> getChildren();
     void add(CookbookNode child);
     void remove(CookbookNode child);
+    void accept(CookbookVisitor visitor);
 }

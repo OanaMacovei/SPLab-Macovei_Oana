@@ -16,4 +16,9 @@ public class Ingredient extends AbstractLeaf {
     public NodeType getNodeType() {
         return NodeType.INGREDIENT;
     }
+
+    @Override
+    public void accept(CookbookVisitor visitor) {
+        visitor.visit(this);
+    }
 }

@@ -22,4 +22,9 @@ public class Timer extends AbstractLeaf {
     public NodeType getNodeType() {
         return NodeType.TIMER;
     }
+
+    @Override
+    public void accept(CookbookVisitor visitor) {
+        visitor.visit(this);
+    }
 }
