@@ -22,4 +22,9 @@ public class Photo extends AbstractLeaf {
     public NodeType getNodeType() {
         return NodeType.PHOTO;
     }
+
+    @Override
+    public void accept(CookbookVisitor visitor) {
+        visitor.visit(this);
+    }
 }

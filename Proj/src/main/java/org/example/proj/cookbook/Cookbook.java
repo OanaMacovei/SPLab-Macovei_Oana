@@ -21,4 +21,9 @@ public class Cookbook extends AbstractComposite {
     public NodeType getNodeType() {
         return NodeType.COOKBOOK;
     }
+
+    @Override
+    public void accept(CookbookVisitor visitor) {
+        visitor.visit(this);
+    }
 }
