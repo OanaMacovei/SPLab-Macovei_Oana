@@ -1,12 +1,17 @@
 package org.example.proj.cookbook;
 
+import jakarta.persistence.MappedSuperclass;
+
 import java.util.List;
 
+@MappedSuperclass
 public abstract class AbstractLeaf extends AbstractNode {
 
-    protected AbstractLeaf(String name) {
+    public AbstractLeaf(String name) {
         super(name);
     }
+
+    public AbstractLeaf() {}
 
     @Override
     public final List<CookbookNode> getChildren() {

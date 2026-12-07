@@ -1,5 +1,10 @@
 package org.example.proj.cookbook;
 
+import jakarta.persistence.DiscriminatorValue;
+import jakarta.persistence.Entity;
+
+@Entity
+@DiscriminatorValue("INGREDIENT")
 public class Ingredient extends AbstractLeaf {
     private double grams;
 
@@ -7,6 +12,8 @@ public class Ingredient extends AbstractLeaf {
         super(name);
         this.grams = grams;
     }
+
+    public Ingredient() {}
 
     public double getGrams() {
         return grams;

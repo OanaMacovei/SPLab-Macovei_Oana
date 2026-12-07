@@ -1,11 +1,34 @@
 package org.example.proj.cookbook;
 
+import jakarta.persistence.*;
+
+@Entity
+@Table(name = "node")
+@Inheritance(strategy = InheritanceType.JOINED)
+@DiscriminatorColumn(name = "node_type")
 public abstract class AbstractNode implements CookbookNode {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
     public String name;
-    public CookbookNode parent;
+
+    @ManyToOne
+    @JoinColumn(name = "parent_id")
+    private AbstractNode parent;
 
     public AbstractNode(String name) {
         this.name = name;
+    }
+
+    public AbstractNode() {}
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
     }
 
     @Override
@@ -21,7 +44,7 @@ public abstract class AbstractNode implements CookbookNode {
     @Override
     public abstract NodeType getNodeType();
 
-    void setParent(CookbookNode parent) {
+    void setParent(AbstractNode parent) {
         this.parent = parent;
     }
 }
