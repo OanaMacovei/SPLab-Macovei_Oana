@@ -1,5 +1,10 @@
 package org.example.proj.cookbook;
 
+import jakarta.persistence.DiscriminatorValue;
+import jakarta.persistence.Entity;
+
+@Entity
+@DiscriminatorValue("TIMER")
 public class Timer extends AbstractLeaf {
     private int seconds;
     private String label;
@@ -9,6 +14,8 @@ public class Timer extends AbstractLeaf {
         this.seconds = seconds;
         this.label = label;
     }
+
+    public Timer() {}
 
     public int getSeconds() {
         return seconds;

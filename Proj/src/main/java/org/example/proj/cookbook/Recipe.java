@@ -1,5 +1,10 @@
 package org.example.proj.cookbook;
 
+import jakarta.persistence.DiscriminatorValue;
+import jakarta.persistence.Entity;
+
+@Entity
+@DiscriminatorValue("RECIPE")
 public class Recipe extends AbstractComposite {
     private String description;
     private int servings;
@@ -16,6 +21,8 @@ public class Recipe extends AbstractComposite {
         this.description = description;
         this.servings = servings;
     }
+
+    public Recipe() {}
 
     public String getDescription() {
         return description;

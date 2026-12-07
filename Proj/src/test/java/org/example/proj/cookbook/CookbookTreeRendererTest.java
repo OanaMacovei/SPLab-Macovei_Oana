@@ -30,4 +30,81 @@ class CookbookTreeRendererTest {
         cookbook.add(pasta);
         return cookbook;
     }
+
+    @Test
+    void rendersTreeInPreOrderWithIndentation() {
+        List<String> lines = renderer.render(sampleCookbook());
+
+        assertEquals(List.of(
+                "Italian Cookbook",
+                "  Pasta Carbonara",
+                "    Boil the pasta",
+                "      Boil water",
+                "      Flour",
+                "      Rest",
+                "      Finished",
+                "    Make the sauce",
+                "      Eggs"
+        ), lines);
+    }
+
+    @Test
+    void rejectsNullRoot() {
+        assertThrows(IllegalArgumentException.class, () -> renderer.render(null));
+    }
+
+    @Test
+    void leafHasNoChildrenAndCannotAcceptAny() {
+        Ingredient flour = new Ingredient("Flour", 250);
+
+        assertTrue(flour.getChildren().isEmpty());
+        assertThrows(UnsupportedOperationException.class,
+                () -> flour.add(new Ingredient("Sugar", 10)));
+        assertThrows(UnsupportedOperationException.class,
+                () -> flour.remove(new Ingredient("Sugar", 10)));
+    }
+
+    @Test
+    void childrenListIsUnmodifiable() {
+        Cookbook cookbook = sampleCookbook();
+
+        assertThrows(UnsupportedOperationException.class,
+                () -> cookbook.getChildren().clear());
+    }
+
+    @Test
+    void compositeRejectsWrongChildType() {
+        Cookbook cookbook = new Cookbook("Book", "desc");
+
+        assertThrows(IllegalArgumentException.class,
+                () -> cookbook.add(new Component("Not a recipe", "desc", 1)));
+    }
+
+    @Test
+    void compositeRejectsDuplicateAndAlreadyAttachedNodes() {
+        Recipe pasta = new Recipe("Pasta", "desc");
+        Component boil = new Component("Boil", "desc", 1);
+        pasta.add(boil);
+
+        assertThrows(IllegalArgumentException.class, () -> pasta.add(boil));
+
+        Recipe soup = new Recipe("Soup", "desc");
+        assertThrows(IllegalArgumentException.class, () -> soup.add(boil));
+    }
+
+    @Test
+    void removeDetachesChildAndIsIdempotent() {
+        Recipe pasta = new Recipe("Pasta", "desc");
+        Component boil = new Component("Boil", "desc", 1);
+        pasta.add(boil);
+
+        assertEquals(pasta, boil.getParent());
+
+        pasta.remove(boil);
+        assertNull(boil.getParent());
+        assertTrue(pasta.getChildren().isEmpty());
+
+        pasta.remove(boil); // already detached: silent no-op
+        assertTrue(pasta.getChildren().isEmpty());
+    }
 }

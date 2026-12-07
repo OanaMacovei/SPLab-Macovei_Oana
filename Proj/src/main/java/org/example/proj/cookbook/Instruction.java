@@ -1,5 +1,10 @@
 package org.example.proj.cookbook;
 
+import jakarta.persistence.DiscriminatorValue;
+import jakarta.persistence.Entity;
+
+@Entity
+@DiscriminatorValue("INSTRUCTION")
 public class Instruction extends AbstractLeaf {
     private String text;
     private int orderIndex;
@@ -9,6 +14,8 @@ public class Instruction extends AbstractLeaf {
         this.text = text;
         this.orderIndex = orderIndex;
     }
+
+    public Instruction() {}
 
     public String getText() {
         return text;

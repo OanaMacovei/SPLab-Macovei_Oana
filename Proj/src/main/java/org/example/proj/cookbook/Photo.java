@@ -1,5 +1,10 @@
 package org.example.proj.cookbook;
 
+import jakarta.persistence.DiscriminatorValue;
+import jakarta.persistence.Entity;
+
+@Entity
+@DiscriminatorValue("PHOTO")
 public class Photo extends AbstractLeaf {
     private String imageUrl;
     private String caption;
@@ -9,6 +14,8 @@ public class Photo extends AbstractLeaf {
         this.imageUrl = imageUrl;
         this.caption = caption;
     }
+
+    public Photo() {}
 
     public String getImageUrl() {
         return imageUrl;

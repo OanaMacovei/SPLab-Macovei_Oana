@@ -1,15 +1,22 @@
 package org.example.proj.cookbook;
 
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.MappedSuperclass;
+import jakarta.persistence.OneToMany;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+@MappedSuperclass
 public abstract class AbstractComposite extends AbstractNode {
 
-    private final List<CookbookNode> children = new ArrayList<>();
+    @OneToMany(mappedBy = "parent", cascade = CascadeType.ALL, orphanRemoval = true, targetEntity = AbstractNode.class)
+    private List<CookbookNode> children = new ArrayList<>();
     public AbstractComposite(String name) {
         super(name);
     }
+    public AbstractComposite() {}
     public abstract boolean acceptsChild(CookbookNode child);
 
     @Override
