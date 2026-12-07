@@ -1,7 +1,9 @@
-package org.example.proj.cookbook;
+package org.example.proj.cookbook.models;
 
 import jakarta.persistence.DiscriminatorValue;
 import jakarta.persistence.Entity;
+import org.example.proj.cookbook.AbstractLeaf;
+import org.example.proj.cookbook.CookbookVisitor;
 
 @Entity
 @DiscriminatorValue("TIMER")

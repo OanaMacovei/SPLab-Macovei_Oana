@@ -1,5 +1,7 @@
 package org.example.proj.cookbook;
 
+import org.example.proj.cookbook.models.*;
+
 public class RecipeSummaryVisitor implements CookbookVisitor {
     private double totalGrams;
     private int totalSeconds, instructionCount, photoCount, ingredientCount;

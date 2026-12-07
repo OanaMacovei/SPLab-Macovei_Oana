@@ -1,5 +1,6 @@
 package org.example.proj.cookbook;
 
+import org.example.proj.cookbook.models.NodeType;
 import org.example.proj.cookbook.view.PhotoView;
 
 public class ProxyPhoto implements PhotoView {

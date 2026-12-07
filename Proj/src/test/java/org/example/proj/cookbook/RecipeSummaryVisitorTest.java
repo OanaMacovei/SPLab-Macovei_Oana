@@ -1,5 +1,6 @@
 package org.example.proj.cookbook;
 
+import org.example.proj.cookbook.models.*;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;

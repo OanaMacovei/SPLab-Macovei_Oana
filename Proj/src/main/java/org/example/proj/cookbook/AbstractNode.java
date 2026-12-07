@@ -1,6 +1,7 @@
 package org.example.proj.cookbook;
 
 import jakarta.persistence.*;
+import org.example.proj.cookbook.models.NodeType;
 
 @Entity
 @Table(name = "node")
@@ -23,6 +24,7 @@ public abstract class AbstractNode implements CookbookNode {
 
     public AbstractNode() {}
 
+    @Override
     public Long getId() {
         return id;
     }

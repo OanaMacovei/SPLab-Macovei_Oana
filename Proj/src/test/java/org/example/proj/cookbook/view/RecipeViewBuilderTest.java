@@ -1,15 +1,15 @@
 package org.example.proj.cookbook.view;
 
-import org.example.proj.cookbook.Component;
+import org.example.proj.cookbook.models.Component;
 import org.example.proj.cookbook.ImageLoader;
-import org.example.proj.cookbook.Ingredient;
-import org.example.proj.cookbook.Instruction;
-import org.example.proj.cookbook.NodeType;
-import org.example.proj.cookbook.Photo;
+import org.example.proj.cookbook.models.Ingredient;
+import org.example.proj.cookbook.models.Instruction;
+import org.example.proj.cookbook.models.NodeType;
+import org.example.proj.cookbook.models.Photo;
 import org.example.proj.cookbook.ProxyPhoto;
 import org.example.proj.cookbook.RealPhoto;
-import org.example.proj.cookbook.Recipe;
-import org.example.proj.cookbook.Timer;
+import org.example.proj.cookbook.models.Recipe;
+import org.example.proj.cookbook.models.Timer;
 import org.junit.jupiter.api.Test;
 
 import java.nio.charset.StandardCharsets;
