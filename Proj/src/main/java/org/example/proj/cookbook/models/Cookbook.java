@@ -1,7 +1,10 @@
-package org.example.proj.cookbook;
+package org.example.proj.cookbook.models;
 
 import jakarta.persistence.DiscriminatorValue;
 import jakarta.persistence.Entity;
+import org.example.proj.cookbook.AbstractComposite;
+import org.example.proj.cookbook.CookbookNode;
+import org.example.proj.cookbook.CookbookVisitor;
 
 @Entity
 @DiscriminatorValue("COOKBOOK")

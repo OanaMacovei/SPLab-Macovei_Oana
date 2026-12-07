@@ -1,5 +1,6 @@
 package org.example.proj.cookbook;
 
+import org.example.proj.cookbook.models.*;
 import org.example.proj.cookbook.view.PhotoView;
 import org.example.proj.cookbook.view.RecipeView;
 import org.example.proj.cookbook.view.RecipeViewBuilder;

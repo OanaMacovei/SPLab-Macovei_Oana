@@ -1,6 +1,6 @@
 package org.example.proj.cookbook.view;
 
-import org.example.proj.cookbook.NodeType;
+import org.example.proj.cookbook.models.NodeType;
 
 public final class InstructionView implements LeafView {
     private final String name, text;

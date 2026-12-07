@@ -1,5 +1,6 @@
 package org.example.proj.cookbook;
 
+import org.example.proj.cookbook.models.*;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;

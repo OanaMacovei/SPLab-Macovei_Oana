@@ -1,5 +1,7 @@
 package org.example.proj.cookbook;
 
+import org.example.proj.cookbook.models.NodeType;
+import org.example.proj.cookbook.models.Photo;
 import org.example.proj.cookbook.view.PhotoView;
 
 public class RealPhoto implements PhotoView {

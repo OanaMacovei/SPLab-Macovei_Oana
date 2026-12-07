@@ -1,8 +1,11 @@
 package org.example.proj.cookbook;
 
+import org.springframework.stereotype.Component;
+
 import java.util.ArrayList;
 import java.util.List;
 
+@Component
 public class CookbookTreeRenderer {
 
     public List<String> render(CookbookNode root) {

@@ -1,9 +1,11 @@
 package org.example.proj.cookbook.view;
 
 import org.example.proj.cookbook.*;
+import org.example.proj.cookbook.models.*;
 
 import java.util.List;
 
+@org.springframework.stereotype.Component
 public class RecipeViewBuilder {
 
     public RecipeView build(Recipe recipe, ImageLoader loader) {

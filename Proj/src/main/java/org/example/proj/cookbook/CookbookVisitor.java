@@ -1,5 +1,7 @@
 package org.example.proj.cookbook;
 
+import org.example.proj.cookbook.models.*;
+
 public interface CookbookVisitor {
     void visit(Cookbook cookbook);
     void visit(Recipe recipe);
