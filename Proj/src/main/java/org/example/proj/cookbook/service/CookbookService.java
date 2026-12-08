@@ -9,9 +9,11 @@ import org.example.proj.cookbook.repository.InstructionRepository;
 import org.example.proj.cookbook.repository.NodeRepository;
 import org.example.proj.cookbook.repository.PhotoRepository;
 import org.example.proj.cookbook.repository.RecipeRepository;
+import org.example.proj.cookbook.events.NodeChangedEvent;
 import org.example.proj.cookbook.repository.TimerRepository;
 import org.example.proj.cookbook.view.RecipeView;
 import org.example.proj.cookbook.view.RecipeViewBuilder;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -30,8 +32,9 @@ public class CookbookService {
     private final NodeRepository nodes;
     private final CookbookTreeRenderer renderer;
     private final RecipeViewBuilder builder;
+    private final ApplicationEventPublisher events;
 
-    public CookbookService(CookbookRepository cookbooks, RecipeRepository recipes, ComponentRepository components, IngredientRepository ingredients, PhotoRepository photos, InstructionRepository instructions, TimerRepository timers, NodeRepository nodes, CookbookTreeRenderer renderer, RecipeViewBuilder builder) {
+    public CookbookService(CookbookRepository cookbooks, RecipeRepository recipes, ComponentRepository components, IngredientRepository ingredients, PhotoRepository photos, InstructionRepository instructions, TimerRepository timers, NodeRepository nodes, CookbookTreeRenderer renderer, RecipeViewBuilder builder, ApplicationEventPublisher events) {
         this.cookbooks = cookbooks;
         this.recipes = recipes;
         this.components = components;
@@ -42,11 +45,14 @@ public class CookbookService {
         this.nodes = nodes;
         this.renderer = renderer;
         this.builder = builder;
+        this.events = events;
     }
 
     @Transactional
     public Long createCookbook(String name, String description) {
-        return cookbooks.save(new Cookbook(name, description)).getId();
+        Long id = cookbooks.save(new Cookbook(name, description)).getId();
+        events.publishEvent(new NodeChangedEvent(id));
+        return id;
     }
 
     @Transactional
@@ -56,7 +62,9 @@ public class CookbookService {
 
         Recipe recipe = new Recipe(name, description);
         cookbook.add(recipe);
-        return recipes.save(recipe).getId();
+        Long id = recipes.save(recipe).getId();
+        events.publishEvent(new NodeChangedEvent(id));
+        return id;
     }
 
     @Transactional
@@ -66,7 +74,9 @@ public class CookbookService {
 
         Component component = new Component(name, description, orderIndex);
         recipe.add(component);
-        return components.save(component).getId();
+        Long id = components.save(component).getId();
+        events.publishEvent(new NodeChangedEvent(id));
+        return id;
     }
 
     @Transactional
@@ -76,7 +86,9 @@ public class CookbookService {
 
         Ingredient ingredient = new Ingredient(name, grams);
         component.add(ingredient);
-        return ingredients.save(ingredient).getId();
+        Long id = ingredients.save(ingredient).getId();
+        events.publishEvent(new NodeChangedEvent(id));
+        return id;
     }
 
     @Transactional
@@ -86,7 +98,9 @@ public class CookbookService {
 
         Photo photo = new Photo(name, imageUrl, caption);
         component.add(photo);
-        return photos.save(photo).getId();
+        Long id = photos.save(photo).getId();
+        events.publishEvent(new NodeChangedEvent(id));
+        return id;
     }
 
     @Transactional
@@ -96,7 +110,9 @@ public class CookbookService {
 
         Instruction instruction = new Instruction(name, text, orderIndex);
         component.add(instruction);
-        return instructions.save(instruction).getId();
+        Long id = instructions.save(instruction).getId();
+        events.publishEvent(new NodeChangedEvent(id));
+        return id;
     }
 
     @Transactional
@@ -106,7 +122,9 @@ public class CookbookService {
 
         Timer timer = new Timer(name, seconds, label);
         component.add(timer);
-        return timers.save(timer).getId();
+        Long id = timers.save(timer).getId();
+        events.publishEvent(new NodeChangedEvent(id));
+        return id;
     }
 
     @Transactional(readOnly = true)
@@ -168,5 +186,6 @@ public class CookbookService {
         AbstractNode node = nodes.findById(nodeId)
                 .orElseThrow(() -> new IllegalArgumentException("No node with id " + nodeId));
         nodes.delete(node);
+        events.publishEvent(new NodeChangedEvent(nodeId));
     }
 }

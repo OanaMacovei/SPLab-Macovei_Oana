@@ -72,13 +72,24 @@ async function selectCookbook(id) {
 
 /* ---------------- recipes accordion ---------------- */
 
+let recipeLoad = 0;
+
 async function loadRecipes() {
     const list = $('recipe-list');
-    list.innerHTML = '';
-    $('recipe-hint').hidden = state.cookbookId !== null;
-    if (state.cookbookId === null) return;
+    const cookbookId = state.cookbookId;
+    $('recipe-hint').hidden = cookbookId !== null;
+    if (cookbookId === null) {
+        list.innerHTML = '';
+        return;
+    }
 
-    const recipes = await api(`/api/cookbooks/${state.cookbookId}/recipes`);
+    const load = ++recipeLoad;
+    const recipes = await api(`/api/cookbooks/${cookbookId}/recipes`);
+    if (load !== recipeLoad || cookbookId !== state.cookbookId) {
+        return;
+    }
+
+    list.replaceChildren();
     if (!recipes.length) {
         list.innerHTML = '<p class="empty">No recipes yet.</p>';
         return;
@@ -531,3 +542,22 @@ loadCookbooks().catch((error) => setStatus(error.message, true));
 updatePhotoPanel(null);
 $('photo-prev').addEventListener('click', () => movePhoto(-1));
 $('photo-next').addEventListener('click', () => movePhoto(1));
+
+/* ---------------- live updates (observer over SSE) ---------------- */
+
+function connectEvents() {
+    const source = new EventSource('/api/events');
+    source.addEventListener('node-changed', () => {
+        const details = state.recipeId === null
+            ? null
+            : document.querySelector(`details.recipe[data-id="${state.recipeId}"]`);
+        if (details && details.open) {
+            refreshRecipe(state.recipeId, details)
+                .catch((error) => setStatus(error.message, true));
+        } else if (state.cookbookId !== null) {
+            loadRecipes().catch((error) => setStatus(error.message, true));
+        }
+    });
+}
+
+connectEvents();
