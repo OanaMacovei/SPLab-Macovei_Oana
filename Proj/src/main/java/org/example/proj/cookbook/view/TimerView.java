@@ -3,13 +3,20 @@ package org.example.proj.cookbook.view;
 import org.example.proj.cookbook.models.NodeType;
 
 public final class TimerView implements LeafView {
+    private final Long id;
     private final String name, label;
     private final int seconds;
 
-    public TimerView(String name, int seconds, String label) {
+    public TimerView(Long id, String name, int seconds, String label) {
+        this.id = id;
         this.name = name;
         this.seconds = seconds;
         this.label = label;
+    }
+
+    @Override
+    public Long getId() {
+        return this.id;
     }
 
     @Override
