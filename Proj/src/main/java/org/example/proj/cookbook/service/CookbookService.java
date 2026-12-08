@@ -6,6 +6,7 @@ import org.example.proj.cookbook.repository.ComponentRepository;
 import org.example.proj.cookbook.repository.CookbookRepository;
 import org.example.proj.cookbook.repository.IngredientRepository;
 import org.example.proj.cookbook.repository.InstructionRepository;
+import org.example.proj.cookbook.repository.NodeRepository;
 import org.example.proj.cookbook.repository.PhotoRepository;
 import org.example.proj.cookbook.repository.RecipeRepository;
 import org.example.proj.cookbook.repository.TimerRepository;
@@ -26,18 +27,11 @@ public class CookbookService {
     private final PhotoRepository photos;
     private final InstructionRepository instructions;
     private final TimerRepository timers;
+    private final NodeRepository nodes;
     private final CookbookTreeRenderer renderer;
     private final RecipeViewBuilder builder;
 
-    public CookbookService(CookbookRepository cookbooks,
-                           RecipeRepository recipes,
-                           ComponentRepository components,
-                           IngredientRepository ingredients,
-                           PhotoRepository photos,
-                           InstructionRepository instructions,
-                           TimerRepository timers,
-                           CookbookTreeRenderer renderer,
-                           RecipeViewBuilder builder) {
+    public CookbookService(CookbookRepository cookbooks, RecipeRepository recipes, ComponentRepository components, IngredientRepository ingredients, PhotoRepository photos, InstructionRepository instructions, TimerRepository timers, NodeRepository nodes, CookbookTreeRenderer renderer, RecipeViewBuilder builder) {
         this.cookbooks = cookbooks;
         this.recipes = recipes;
         this.components = components;
@@ -45,6 +39,7 @@ public class CookbookService {
         this.photos = photos;
         this.instructions = instructions;
         this.timers = timers;
+        this.nodes = nodes;
         this.renderer = renderer;
         this.builder = builder;
     }
@@ -153,5 +148,25 @@ public class CookbookService {
         Recipe recipe = recipes.findById(recipeId)
                 .orElseThrow(() -> new IllegalArgumentException("No recipe with id " + recipeId));
         return builder.build(recipe, loader);
+    }
+
+    @Transactional(readOnly = true)
+    public List<Cookbook> listCookbooks() {
+        return cookbooks.findAll();
+    }
+
+    @Transactional(readOnly = true)
+    public List<Recipe> listRecipes(Long cookbookId) {
+        if (!cookbooks.existsById(cookbookId)) {
+            throw new IllegalArgumentException("No cookbook with id " + cookbookId);
+        }
+        return recipes.findByParentId(cookbookId);
+    }
+
+    @Transactional
+    public void deleteNode(Long nodeId) {
+        AbstractNode node = nodes.findById(nodeId)
+                .orElseThrow(() -> new IllegalArgumentException("No node with id " + nodeId));
+        nodes.delete(node);
     }
 }

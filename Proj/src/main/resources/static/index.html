@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Interactive Cookbook</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header>
+    <h1>Interactive Cookbook</h1>
+    <span id="status" class="status"></span>
+</header>
+
+<main>
+    <aside>
+        <section class="panel">
+            <div class="panel-head">
+                <h2>Cookbooks</h2>
+            </div>
+            <ul id="cookbook-list" class="list"></ul>
+            <form id="cookbook-form" class="stack-form">
+                <input name="name" placeholder="Cookbook name" required>
+                <input name="description" placeholder="Description">
+                <button type="submit">Add cookbook</button>
+            </form>
+        </section>
+        <section class="panel">
+            <div class="panel-head">
+                <h2>Photo</h2>
+            </div>
+            <p id="photo-hint" class="hint">Select a recipe to see its photo.</p>
+            <figure id="photo-figure" class="recipe-photo" hidden>
+                <img id="recipe-photo" alt="">
+                <figcaption id="photo-caption"></figcaption>
+                <div id="photo-nav" class="photo-nav" hidden>
+                    <button id="photo-prev" type="button" class="ghost" aria-label="Previous photo">&#8249;</button>
+                    <span id="photo-counter"></span>
+                    <button id="photo-next" type="button" class="ghost" aria-label="Next photo">&#8250;</button>
+                </div>
+            </figure>
+        </section>
+    </aside>
+
+    <section class="panel">
+        <div class="panel-head">
+            <h2>Recipes</h2>
+        </div>
+        <p id="recipe-hint" class="hint">Select a cookbook first.</p>
+
+        <form id="recipe-form" class="stack-form new-recipe">
+            <input name="name" placeholder="Recipe name" required>
+            <input name="description" placeholder="Description">
+            <button type="submit">Save recipe</button>
+        </form>
+
+        <div id="recipe-list" class="recipes"></div>
+    </section>
+</main>
+
+<script src="/app.js"></script>
+</body>
+</html>

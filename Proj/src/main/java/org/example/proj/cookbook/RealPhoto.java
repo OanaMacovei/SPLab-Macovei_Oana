@@ -14,6 +14,11 @@ public class RealPhoto implements PhotoView {
     }
 
     @Override
+    public Long getId() {
+        return photo.getId();
+    }
+
+    @Override
     public String getImageUrl() {
         return photo.getImageUrl();
     }

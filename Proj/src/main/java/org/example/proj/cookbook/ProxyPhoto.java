@@ -22,6 +22,11 @@ public class ProxyPhoto implements PhotoView {
     }
 
     @Override
+    public Long getId() {
+        return realPhoto.getId();
+    }
+
+    @Override
     public String getImageUrl() {
         return realPhoto.getImageUrl();
     }
